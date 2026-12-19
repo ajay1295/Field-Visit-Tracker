@@ -2,7 +2,6 @@ package com.fieldvisittracker.data
 
 import androidx.work.*
 import java.util.Calendar
-import java.util.UUID
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -17,7 +16,7 @@ class VisitRepository @Inject constructor(private val dao: VisitDao, private val
     }
 
     suspend fun add(shopName: String, outcome: VisitOutcome, note: String, photoPath: String) {
-        val visit = Visit(UUID.randomUUID().toString(), shopName.trim(), outcome, note.trim(), System.currentTimeMillis(), photoPath = photoPath)
+        val visit = VisitFactory.create(shopName, outcome, note, photoPath)
         dao.insert(visit)
         enqueue(visit.id)
     }

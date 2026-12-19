@@ -89,7 +89,15 @@ Or run the app's debug unit tests specifically:
 ./gradlew testDebugUnitTest
 ```
 
-The current unit tests cover the retry policy boundaries. There are no Room migration, camera, UI, or end-to-end synchronization tests yet.
+Unit tests cover visit creation defaults and required form values, retry boundaries, sync success/failure decisions, missing photos, and stable idempotency keys across attempts. Instrumented tests cover Room data and photo-path persistence after closing and reopening the database, plus the Add Visit form's required fields and available outcomes.
+
+Run instrumented tests on a connected emulator or device with:
+
+```bash
+./gradlew connectedDebugAndroidTest
+```
+
+Camera capture itself, the Room migration from version 1, and a full WorkManager run through network loss/recovery still need integration coverage. Agent profiles and agent attribution are not implemented, so there is no agent-detail behavior to test yet.
 
 ## Current limitations
 
@@ -109,3 +117,7 @@ The current unit tests cover the retry policy boundaries. There are no Room migr
 - Add visit history, editing, deletion, and useful synchronization error details.
 - Resize and compress camera images, handle orientation consistently, and provide photo storage management.
 - Add accessibility and localization checks for different screen sizes, font scaling, and languages.
+
+
+## Recoding
+https://drive.google.com/file/d/1YGwwuUeJm38A1KrmgLTliqwCLFpZAzrr/view?usp=sharing

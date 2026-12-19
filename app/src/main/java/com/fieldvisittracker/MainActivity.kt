@@ -187,7 +187,7 @@ private fun PhotoImage(path: String, maxDimension: Int, modifier: Modifier = Mod
         }
     }
     Scaffold(topBar = { TopAppBar(title = { Text("New visit", fontWeight = FontWeight.SemiBold) }, navigationIcon = { IconButton(onClick = { photoStore.delete(photoPath); captureFile?.delete(); onBack() }) { Icon(Icons.Default.ArrowBack, "Back") } }) },
-        bottomBar = { Surface(shadowElevation = 8.dp) { Button(onClick = { attempted = true; if (shop.isNotBlank() && photoPath != null) onSave(shop, outcome, note, photoPath!!) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp).height(54.dp), shape = RoundedCornerShape(16.dp)) { Text("Save visit") } } }) { pad ->
+        bottomBar = { Surface(shadowElevation = 8.dp) { Button(onClick = { attempted = true; if (VisitInputValidator.isValid(shop, photoPath)) onSave(shop, outcome, note, photoPath!!) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp).height(54.dp), shape = RoundedCornerShape(16.dp)) { Text("Save visit") } } }) { pad ->
         Column(Modifier.fillMaxSize().padding(pad).padding(horizontal = 22.dp, vertical = 18.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Text("Capture the details while they’re fresh. Your visit is saved on this device first.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             Column {
